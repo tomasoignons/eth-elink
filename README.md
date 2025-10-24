@@ -1,50 +1,112 @@
-# Welcome to your Expo app 👋
+# ETH Link Departure App �
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile application built with Expo and React Native that displays the next departure times for ETH Link buses. The app works completely offline with all schedule data stored internally.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Offline Functionality**: All bus schedules and data are stored internally, no internet required
+- **Real-time Departures**: Shows next departure time and countdown for selected routes
+- **Intuitive Interface**: Simple tap-to-select interface for choosing departure and destination stations
+- **Complete Schedule**: View all upcoming departures for the day
+- **Auto-refresh**: Updates every 30 seconds to keep departure times current
 
+## ETH Link Stations
+
+- **Haldenegg**
+- **ETH Hönggerberg**
+- **Bahnhof HB** (Main Station)
+- **ETH Universitätspital** (University Hospital)
+
+## Bus Schedule
+
+- **Operating Hours**: 6:00 AM - 7:00 PM daily
+- **Departure Pattern**: Every hour at XX:10 (e.g., 6:10, 7:10, 8:10, etc.)
+- **Routes**: Direct connections available between all stations
+
+## How to Use
+
+1. **Select Route**: Tap a station in the "From" column, then tap a destination in the "To" column
+2. **View Departure**: See the next departure time and countdown
+3. **Check Schedule**: Scroll down to see all upcoming departures for the day
+4. **New Route**: Tap "Back" to select a different route
+
+## Installation and Setup
+
+1. Install dependencies:
    ```bash
    npm install
    ```
 
-2. Start the app
-
+2. Start the development server:
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+3. Run on your device:
+   - Scan the QR code with Expo Go app (iOS/Android)
+   - Or use an emulator/simulator
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Project Structure
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+```
+constants/
+├── bus-data.ts          # Bus stops and route definitions
+└── theme.ts            # App theme configuration
 
-## Get a fresh project
+utils/
+└── bus-utils.ts        # Departure time calculations
 
-When you're ready, run:
+components/
+├── station-selector.tsx # Station selection interface
+└── departure-display.tsx # Departure information screen
 
-```bash
-npm run reset-project
+app/
+└── (tabs)/
+    └── index.tsx       # Main app screen
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Technical Details
 
-## Learn more
+- **Framework**: Expo SDK ~54.0.9
+- **Language**: TypeScript
+- **Styling**: TailwindCSS with DaisyUI via NativeWind
+- **UI Components**: React Native with TailwindCSS classes
+- **Navigation**: Expo Router
+- **Gesture Handling**: React Native Gesture Handler
+- **Offline Storage**: All data embedded in app constants
 
-To learn more about developing your project with Expo, look at the following resources:
+## Development
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+The app is designed to be completely self-contained with no external dependencies for bus schedule data. All schedule information is stored in `constants/bus-data.ts` and can be easily modified to accommodate different schedules or seasonal changes.
 
-## Join the community
+### Styling with TailwindCSS
+This project uses **TailwindCSS** with **DaisyUI** components via **NativeWind** for styling:
+- Utility-first CSS framework for rapid development
+- Pre-built DaisyUI components (buttons, cards, alerts)
+- Custom ETH-themed color palette
+- Responsive design utilities
+- See `TAILWIND.md` for detailed usage guide
 
-Join our community of developers creating universal apps.
+### Modifying Bus Schedules
+1. Edit `DEFAULT_SCHEDULE` in `constants/bus-data.ts`
+2. Adjust operating hours, departure patterns, or operating days
+3. The app will automatically use the new schedule
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Styling Components
+```jsx
+// Use TailwindCSS classes instead of StyleSheet
+<TouchableOpacity className="btn btn-primary">
+  <Text className="text-white font-semibold">Button Text</Text>
+</TouchableOpacity>
+```
+
+## Future Enhancements
+
+- Seasonal schedule variations
+- Notifications for upcoming departures
+- Route optimization suggestions
+- Integration with real-time delays (when online)
+
+---
+
+Built with ❤️ for ETH community
